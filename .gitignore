@@ -1,0 +1,28 @@
+# Dati e Analisi
+data/
+raw/assets/
+reports/
+logs/
+
+# Configurazioni Locali
+opencode.json
+opencode.*.json
+!opencode.example.json
+.codex
+.codex/
+scripts/start_qwen*.bat
+
+# Ambiente Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Varie
+*.tmp
+*.bak
+CONTINUA DA QUI.txt

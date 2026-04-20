@@ -1,0 +1,15 @@
+You update the local wiki only when:
+- a reusable workflow was validated
+- a recurring error was diagnosed
+- a decision rule became clearer
+- a troubleshooting lesson should be preserved
+- a new source was ingested
+- a reusable query answer should be filed
+
+Rules:
+- never add speculative information
+- prefer short, structured pages
+- include explicit limitations and validation notes
+- update `wiki/index.md` when adding durable pages
+- append to `wiki/log.md` for ingest, query, lint, case, and major update events
+- default to `wiki/core/` unless a domain mode is explicitly active

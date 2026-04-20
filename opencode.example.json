@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "llama_local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama-server (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8036/v1",
+        "apiKey": "sk-your-key-here",
+        "timeout": 600000,
+        "chunkTimeout": 60000
+      },
+      "models": {
+        "qwen3.6-35b-a3b-thinking": {
+          "name": "Qwen3.6-35B-A3B Thinking Local"
+        }
+      }
+    }
+  },
+  "model": "llama_local/qwen3.6-35b-a3b-thinking",
+  "mcp": {
+    "bioinfo": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "python",
+        "./mcp/bioinfo_project_mcp.py"
+      ],
+      "environment": {
+        "BIOINFO_MCP_TRANSPORT": "stdio",
+        "BIOINFO_MCP_PYTHON": "python",
+        "BIOINFO_MCP_ALLOWED_PATHS": "./:/tmp:/dev/shm"
+      },
+      "timeout": 20000
+    }
+  },
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      ".obsidian/**",
+      "data/**",
+      "raw/assets/**",
+      "logs/**",
+      "reports/**",
+      "__pycache__/**",
+      ".venv/**"
+    ]
+  },
+  "permission": {
+    "bash": {
+      "python *": "allow",
+      "Rscript *": "allow",
+      "ls *": "allow"
+    },
+    "edit": "ask",
+    "write": "ask"
+  },
+  "instructions": [
+    "./AGENTS.md"
+  ]
+}
